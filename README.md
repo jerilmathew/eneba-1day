@@ -6,6 +6,11 @@ PostgreSQL.
 
 > Work in progress — hour 1 of a one-day build: skeleton and first deploy.
 
+| | |
+|---|---|
+| Site | https://eneba-1day.vercel.app |
+| API | https://eneba-api-bspr.onrender.com/api/health |
+
 ## Running locally
 
 Needs Docker and Node 22.
