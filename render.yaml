@@ -5,6 +5,7 @@ services:
     name: eneba-api
     runtime: docker
     plan: free
+    region: frankfurt # same region as the Neon database
     rootDir: api
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
