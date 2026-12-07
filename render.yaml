@@ -1,0 +1,15 @@
+# Render blueprint for the PHP API (free Docker web service).
+# Secrets are not here: set DATABASE_URL and ALLOWED_ORIGIN in the Render dashboard.
+services:
+  - type: web
+    name: eneba-api
+    runtime: docker
+    plan: free
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGIN
+        sync: false

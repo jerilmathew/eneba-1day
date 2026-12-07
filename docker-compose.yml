@@ -1,0 +1,35 @@
+# Local development: PostgreSQL 16 and the PHP API.
+# The frontend runs on the host with `make web`.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: eneba
+      POSTGRES_USER: eneba
+      POSTGRES_PASSWORD: eneba # local-only password, not used anywhere else
+    ports:
+      - "127.0.0.1:5436:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eneba -d eneba"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql://eneba:eneba@db:5432/eneba?sslmode=disable
+      ALLOWED_ORIGIN: http://localhost:5173
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # Live code: edits to api/ show up without rebuilding.
+      - ./api:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

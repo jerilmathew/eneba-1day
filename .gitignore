@@ -1,0 +1,14 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and builds
+node_modules/
+api/vendor/
+web/dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
