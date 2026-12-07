@@ -1,28 +1,19 @@
-import { useEffect, useState } from 'react'
-import { api } from './api'
+import { Route, Routes } from 'react-router'
+import Header from './components/Header'
+import HomePage from './pages/HomePage'
+import StorePage from './pages/StorePage'
 
-type Health = { status: string; database: string }
-
-// Hour 1 page: proves the deployed frontend can reach the deployed API and
-// that the API can reach the database. Replaced by the real routes next.
 export default function App() {
-  const [health, setHealth] = useState<Health | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    api<Health>('/api/health').then(setHealth).catch((e: Error) => setError(e.message))
-  }, [])
-
   return (
-    <main className="mx-auto max-w-xl p-8">
-      <h1 className="text-3xl font-bold">Hello from Eneba Marketplace</h1>
-      <p className="mt-4 text-white/70">
-        {error
-          ? `API error: ${error}`
-          : health
-            ? `API: ${health.status} · database: ${health.database}`
-            : 'Waking up the API… the first request can take about 30 seconds.'}
-      </p>
-    </main>
+    <div className="min-h-screen">
+      <Header />
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/store" element={<StorePage />} />
+          <Route path="*" element={<p className="mx-auto max-w-6xl px-4 py-10 text-white/70">Page not found.</p>} />
+        </Routes>
+      </main>
+    </div>
   )
 }

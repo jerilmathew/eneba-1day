@@ -56,4 +56,7 @@ $app->get('/api/health', function (Request $request, Response $response) {
     return Json::send($response, ['status' => 'ok', 'database' => $db], $db === 'ok' ? 200 : 503);
 });
 
+// Feature routes, one file per area.
+(require __DIR__ . '/routes/products.php')($app);
+
 return $app;

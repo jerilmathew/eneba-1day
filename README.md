@@ -4,7 +4,7 @@ A small marketplace for digital game keys, built for the Eneba internship
 assignment: React + TypeScript frontend, a plain PHP (Slim) REST API, and
 PostgreSQL.
 
-> Work in progress — hour 1 of a one-day build: skeleton and first deploy.
+> Work in progress — one-day build, hours 2–3 done: data and store page.
 
 | | |
 |---|---|
@@ -18,6 +18,7 @@ Needs Docker and Node 22.
 ```bash
 make install   # PHP deps (in Docker) and npm deps
 make up        # PostgreSQL + API on http://localhost:8080
+make db-reset  # create the tables and load the seed data
 make web       # frontend on http://localhost:5173
 ```
 
