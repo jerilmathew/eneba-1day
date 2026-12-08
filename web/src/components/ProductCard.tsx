@@ -14,7 +14,8 @@ import HeartButton from './HeartButton'
 // `index` staggers the fade-in, so a grid of cards appears one after another.
 // Opening a card animates its cover into the product page's cover (a View
 // Transition, see openProduct and index.css).
-export default function ProductCard({ product, index = 0 }: { product: ProductSummary; index?: number }) {
+// `skipFocus` keeps a card out of the Tab order (for duplicate cards in a looping row).
+export default function ProductCard({ product, index = 0, skipFocus = false }: { product: ProductSummary; index?: number; skipFocus?: boolean }) {
   const { slug, title, platform, region, cover_url, price_cents, old_price_cents } = product
   const { ref: cardRef, onPointerMove, onPointerLeave } = useTilt<HTMLDivElement>()
   const coverRef = useRef<HTMLDivElement>(null)
@@ -61,6 +62,7 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
       // title and price straight away while the rest loads.
       state={{ preview: product }}
       onClick={openProduct}
+      tabIndex={skipFocus ? -1 : undefined}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       style={{ animationDelay: `${Math.min(index, 11) * 40}ms` }}
@@ -89,7 +91,7 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
               -{discount}%
             </span>
           )}
-          <HeartButton product={product} className="absolute right-2 bottom-2" />
+          <HeartButton product={product} className="absolute right-2 bottom-2" tabIndex={skipFocus ? -1 : undefined} />
           {soldOut && (
             <span className="absolute inset-x-0 bottom-3 mx-auto w-fit rounded-full bg-black/70 px-3 py-1 text-xs font-bold backdrop-blur">Sold out</span>
           )}

@@ -4,7 +4,7 @@ import type { ProductSummary } from '../lib/types'
 
 // Heart that adds a product to the wishlist or removes it. It sits inside
 // product cards (which are links), so a click must not also open the product.
-export default function HeartButton({ product, className = '' }: { product: ProductSummary; className?: string }) {
+export default function HeartButton({ product, className = '', tabIndex }: { product: ProductSummary; className?: string; tabIndex?: number }) {
   const wishlist = useWishlist()
   const saved = wishlist.has(product.slug)
 
@@ -15,7 +15,7 @@ export default function HeartButton({ product, className = '' }: { product: Prod
   }
 
   return (
-    <button type="button" onClick={toggle} aria-pressed={saved}
+    <button type="button" onClick={toggle} aria-pressed={saved} tabIndex={tabIndex}
       aria-label={saved ? `Remove ${product.title} from wishlist` : `Add ${product.title} to wishlist`}
       className={`grid size-9 place-items-center rounded-full ring-1 backdrop-blur-md transition duration-200 active:scale-75 ${
         saved ? 'bg-pink/90 text-white ring-pink shadow-lg shadow-pink/40' : 'bg-black/45 text-white ring-white/20 hover:bg-black/65'

@@ -3,6 +3,7 @@ import { useApi } from '../lib/useApi'
 import type { HomeBlock } from '../lib/types'
 import BannerBlock from '../components/home/BannerBlock'
 import FeatureStrip from '../components/home/FeatureStrip'
+import MarqueeRowBlock from '../components/home/MarqueeRowBlock'
 import PlatformBlock from '../components/home/PlatformBlock'
 import ProductRowBlock from '../components/home/ProductRowBlock'
 import RecentRow from '../components/home/RecentRow'
@@ -10,7 +11,7 @@ import RecentRow from '../components/home/RecentRow'
 // Which component draws each block type from /api/home.
 const BLOCK_COMPONENTS: Record<string, ComponentType<{ title: string; source: string }>> = {
   banner: BannerBlock,
-  deals: ProductRowBlock,
+  deals: MarqueeRowBlock, // drifts sideways on its own
   bestsellers: ProductRowBlock,
   platforms: PlatformBlock,
 }
