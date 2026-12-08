@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import { api } from '../lib/api'
+import { api, cached } from '../lib/api'
 import { discountPercent, formatPrice, typeLabel } from '../lib/format'
 import type { ProductDetail, ProductSummary } from '../lib/types'
 import { addRecent } from '../lib/recent'
 import { useCoverColor } from '../lib/useCoverColor'
+import { useIsBackNavigation } from '../lib/useScrollRestoration'
 import { useTilt } from '../lib/useTilt'
 import Cover from '../components/Cover'
 import HeartButton from '../components/HeartButton'
@@ -25,15 +26,17 @@ import SellerAvatar from '../components/product/SellerAvatar'
 export default function ProductPage() {
   const { slug = '' } = useParams()
   const location = useLocation()
-  const [product, setProduct] = useState<ProductDetail | null>(null)
+  // A product seen before this visit shows at once (lib/api.ts) and refreshes.
+  const [product, setProduct] = useState<ProductDetail | null>(() => cached<ProductDetail>(`/api/products/${encodeURIComponent(slug)}`) ?? null)
   const [error, setError] = useState<string | null>(null)
-  const [loadedSlug, setLoadedSlug] = useState<string | null>(null)
+  const [loadedSlug, setLoadedSlug] = useState<string | null>(() => (product ? slug : null))
 
   const loaded = loadedSlug === slug ? product : null
   const state = location.state as { preview?: ProductSummary; fromRect?: DOMRectInit } | null
   const preview = state?.preview
   const fromRect = state?.fromRect // where the clicked card's cover was (no View Transitions)
   const heroRef = useRef<HTMLDivElement>(null)
+  const isBack = useIsBackNavigation() // Back/Forward: no fly-in from an old card position
   const shown: ProductSummary | null = loaded ?? (preview?.slug === slug ? preview : null)
   const tint = useCoverColor(shown?.cover_url ?? null)
   const tilt = useTilt<HTMLDivElement>(16)
@@ -45,7 +48,7 @@ export default function ProductPage() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
     const hero = heroRef.current
-    if (!fromRect || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (isBack || !fromRect || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const to = hero.getBoundingClientRect()
     const scale = (fromRect.width ?? to.width) / to.width
     const animation = hero.animate(
@@ -58,7 +61,7 @@ export default function ProductPage() {
     hero.style.zIndex = '30' // fly above the text while moving
     animation.onfinish = () => (hero.style.zIndex = '')
     return () => animation.cancel()
-  }, [slug, fromRect])
+  }, [slug, fromRect, isBack])
 
   useEffect(() => {
     let cancelled = false // ignore a slow response after navigating to another product

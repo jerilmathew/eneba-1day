@@ -2,6 +2,7 @@ import { Route, Routes, useLocation } from 'react-router'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { RequireAuth } from './lib/auth'
+import { useIsBackNavigation, useScrollRestoration } from './lib/useScrollRestoration'
 import AccountPage from './pages/AccountPage'
 import AuthPage from './pages/AuthPage'
 import CartPage from './pages/CartPage'
@@ -14,7 +15,17 @@ import StorePage from './pages/StorePage'
 import WishlistPage from './pages/WishlistPage'
 
 export default function App() {
-  const { pathname } = useLocation()
+  const location = useLocation()
+  const isBack = useIsBackNavigation()
+  useScrollRestoration()
+
+  // The page fades in when you follow a normal link. Not when opening a game
+  // from a card (the cover animation already does the work, and a fade on top
+  // made the page blink) and not on Back/Forward, where the page should simply
+  // be there again as you left it ("instant" also stops the cards and sections
+  // from replaying their entry animations, see index.css).
+  const fromCard = Boolean((location.state as { preview?: unknown } | null)?.preview)
+  const pageClass = isBack ? 'instant' : fromCard ? '' : 'animate-fade-in'
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -25,8 +36,8 @@ export default function App() {
         <span style={{ width: '30rem', height: '30rem', left: '30%', top: '40%', background: '#4b1fa8', animationDelay: '-12s' }} />
       </div>
       <Header />
-      {/* Keyed by path, so each new page fades in (filter changes on the same page don't). */}
-      <main key={pathname} className="flex-1 animate-fade-in">
+      {/* Keyed by path: a new page is a fresh element (filter changes on the same page aren't). */}
+      <main key={location.pathname} className={`flex-1 ${pageClass}`}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/store" element={<StorePage />} />

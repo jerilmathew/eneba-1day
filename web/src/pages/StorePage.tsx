@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { api } from '../lib/api'
+import { api, cached } from '../lib/api'
 import { typeLabel } from '../lib/format'
 import type { ProductFilters, ProductPage } from '../lib/types'
 import ProductCard from '../components/ProductCard'
@@ -19,10 +19,11 @@ const SORTS = [
 // /search?q=... is this same page with the search text set.
 export default function StorePage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [filters, setFilters] = useState<ProductFilters | null>(null)
-  const [result, setResult] = useState<ProductPage | null>(null)
+  // Start from remembered answers (lib/api.ts), so going Back shows the grid at once.
+  const [filters, setFilters] = useState<ProductFilters | null>(() => cached<ProductFilters>('/api/products/filters') ?? null)
+  const [result, setResult] = useState<ProductPage | null>(() => cached<ProductPage>(`/api/products?${searchParams.toString()}`) ?? null)
   const [error, setError] = useState<string | null>(null)
-  const [loadedQuery, setLoadedQuery] = useState<string | null>(null) // query of the last finished request
+  const [loadedQuery, setLoadedQuery] = useState<string | null>(() => (result === null ? null : searchParams.toString())) // query of the last finished request
   const [sheetOpen, setSheetOpen] = useState(false) // phone: filters bottom sheet
 
   useEffect(() => {

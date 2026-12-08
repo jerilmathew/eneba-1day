@@ -184,6 +184,18 @@ body {
   transform: none;
 }
 
+/* Back/Forward: the page shows as you left it, without replaying the
+   cards' and sections' entry animations (App.tsx adds "instant"). */
+.instant .animate-fade-up,
+.instant .animate-fade-in {
+  animation: none !important;
+}
+.instant .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
 /* Horizontal scrollers without a visible scrollbar. */
 .no-scrollbar {
   scrollbar-width: none;

@@ -4,6 +4,17 @@ const API_URL = import.meta.env.VITE_API_URL ?? ''
 
 export const TOKEN_KEY = 'token'
 
+// Answers to public GET requests (store, products, homepage, search) are kept
+// in memory for this visit. Pages show the remembered answer at once (e.g.
+// when going Back) and then refresh it in the background, so nothing flashes.
+const cache = new Map<string, unknown>()
+const CACHEABLE = /^\/api\/(products|home|search)/
+
+/** The last answer for a public GET path, if one was loaded this visit. */
+export function cached<T>(path: string): T | undefined {
+  return cache.get(path) as T | undefined
+}
+
 /** An API error, with the HTTP status (e.g. 401 means "sign in again"). */
 export class ApiError extends Error {
   status: number
@@ -31,6 +42,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   if (!response.ok) {
     throw new ApiError(body?.error ?? `Request failed (${response.status})`, response.status)
   }
+  if ((options.method ?? 'GET') === 'GET' && CACHEABLE.test(path)) cache.set(path, body)
   return body as T
 }
 
