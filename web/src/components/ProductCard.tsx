@@ -27,16 +27,25 @@ export default function ProductCard({ product, index = 0 }: { product: ProductSu
   // and a name used twice cancels the transition. Any cover still named on the
   // page (e.g. the current product's, when opening a related product) gives
   // its name up first.
-  // Ctrl/Cmd-click (new tab) and browsers without View Transitions just follow
-  // the link normally.
+  // Ctrl/Cmd-click (new tab) keeps the browser's normal behaviour.
+  // Browsers with View Transitions morph the cover (see above). Others (e.g.
+  // Safari before iOS 18) get the same effect by hand: the card passes where
+  // its cover is on screen, and the product page animates its cover from there.
   function openProduct(event: MouseEvent) {
-    if (!document.startViewTransition || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
+    const box = coverRef.current?.getBoundingClientRect()
+    const fromRect = box ? { x: box.left, y: box.top, width: box.width, height: box.height } : undefined
+
+    if (!document.startViewTransition) {
+      navigate(to, { state: { preview: product, fromRect } })
+      return
+    }
     document.querySelectorAll<HTMLElement>('[data-hero-cover]').forEach((el) => (el.style.viewTransitionName = 'none'))
     if (coverRef.current) coverRef.current.style.viewTransitionName = 'product-cover'
     // flushSync makes React draw the product page inside the transition, so
     // the browser can take its "after" picture.
-    document.startViewTransition(() => flushSync(() => navigate(to, { state: { preview: product } })))
+    document.startViewTransition(() => flushSync(() => navigate(to, { state: { preview: product, viewTransition: true } })))
   }
 
   const discount = price_cents !== null && old_price_cents !== null ? discountPercent(price_cents, old_price_cents) : null

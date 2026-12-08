@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { api } from '../lib/api'
 import { discountPercent, formatPrice, typeLabel } from '../lib/format'
@@ -30,16 +30,35 @@ export default function ProductPage() {
   const [loadedSlug, setLoadedSlug] = useState<string | null>(null)
 
   const loaded = loadedSlug === slug ? product : null
-  const preview = (location.state as { preview?: ProductSummary } | null)?.preview
+  const state = location.state as { preview?: ProductSummary; fromRect?: DOMRectInit } | null
+  const preview = state?.preview
+  const fromRect = state?.fromRect // where the clicked card's cover was (no View Transitions)
+  const heroRef = useRef<HTMLDivElement>(null)
   const shown: ProductSummary | null = loaded ?? (preview?.slug === slug ? preview : null)
   const tint = useCoverColor(shown?.cover_url ?? null)
   const tilt = useTilt<HTMLDivElement>(16)
 
   // Start each product at the top. A layout effect runs before the browser
   // paints, so the transition's "after" picture is already scrolled up.
+  // Without View Transitions (e.g. Safari before iOS 18) the cover is animated
+  // by hand instead: it starts where the card's cover was and moves into place.
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0 })
-  }, [slug])
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    const hero = heroRef.current
+    if (!fromRect || !hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const to = hero.getBoundingClientRect()
+    const scale = (fromRect.width ?? to.width) / to.width
+    const animation = hero.animate(
+      [
+        { transform: `translate(${(fromRect.x ?? 0) - to.left}px, ${(fromRect.y ?? 0) - to.top}px) scale(${scale})`, transformOrigin: 'top left' },
+        { transform: 'none', transformOrigin: 'top left' },
+      ],
+      { duration: 380, easing: 'cubic-bezier(0.3, 0.9, 0.3, 1)' },
+    )
+    hero.style.zIndex = '30' // fly above the text while moving
+    animation.onfinish = () => (hero.style.zIndex = '')
+    return () => animation.cancel()
+  }, [slug, fromRect])
 
   useEffect(() => {
     let cancelled = false // ignore a slow response after navigating to another product
@@ -116,7 +135,7 @@ export default function ProductPage() {
               <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-[rgb(var(--tint)/0.45)] blur-3xl" />
               {/* The View Transition target. Keyed by slug: a fresh element per
                   product, since a card click may have cleared the old one's name. */}
-              <div key={slug} data-hero-cover style={{ viewTransitionName: 'product-cover' }} className="relative">
+              <div key={slug} ref={heroRef} data-hero-cover style={{ viewTransitionName: 'product-cover' }} className="relative">
                 <Cover slug={slug} title={title} coverUrl={cover_url}
                   className="aspect-[3/4] w-full rounded-2xl shadow-2xl shadow-black/60 ring-1 ring-white/15" />
               </div>

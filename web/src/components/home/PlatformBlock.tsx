@@ -5,13 +5,14 @@ import { useReveal } from '../../lib/useReveal'
 
 type PlatformTile = { platform: string; product_count: number; from_price_cents: number | null; covers: string[] }
 
-// Each platform's colours (the data comes from the backend; how it looks is
-// the frontend's job). Unknown platforms fall back to violet.
-const STYLES: Record<string, { from: string; to: string; glow: string }> = {
-  Steam: { from: '#1b2838', to: '#2a75bb', glow: '102 192 244' },
-  PSN: { from: '#00246b', to: '#0070d1', glow: '46 139 255' },
-  Xbox: { from: '#0b3d0b', to: '#107c10', glow: '61 213 74' },
-  Nintendo: { from: '#7a0010', to: '#e60012', glow: '255 59 59' },
+// Each platform's background picture and colours (the data comes from the
+// backend; how it looks is the frontend's job). The gradient shows while the
+// picture loads, and for unknown platforms (violet fallback).
+const STYLES: Record<string, { from: string; to: string; glow: string; image?: string }> = {
+  Steam: { from: '#0b2a4a', to: '#1a6fa8', glow: '102 192 244', image: '/platforms/steam.webp' },
+  PSN: { from: '#0a1f8f', to: '#1d4fe0', glow: '46 139 255', image: '/platforms/psn.webp' },
+  Xbox: { from: '#0b3d0b', to: '#1f8a1f', glow: '61 213 74', image: '/platforms/xbox.webp' },
+  Nintendo: { from: '#8a0010', to: '#e0101e', glow: '255 59 59', image: '/platforms/nintendo.webp' },
 }
 const FALLBACK = { from: '#3b1a78', to: '#8a2be2', glow: '138 43 226' }
 
@@ -35,6 +36,12 @@ export default function PlatformBlock({ title, source }: { title: string; source
             <Link key={tile.platform} to={`/store?platform=${encodeURIComponent(tile.platform)}`}
               style={{ background: `linear-gradient(135deg, ${style.from}, ${style.to})`, animationDelay: `${i * 70}ms` }}
               className="group relative h-44 animate-fade-up overflow-hidden rounded-3xl p-5 ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 sm:h-52">
+              {/* Background picture. Scaled up a little to crop its rounded
+                  black corners; zooms gently on hover. */}
+              {style.image && (
+                <span aria-hidden="true" className="absolute inset-0 scale-110 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-[1.18]"
+                  style={{ backgroundImage: `url(${style.image})` }} />
+              )}
               {/* Glow in the platform's colour, brighter on hover. */}
               <span aria-hidden="true" className="absolute -right-10 -bottom-10 size-48 rounded-full opacity-40 blur-3xl transition-opacity duration-500 group-hover:opacity-80"
                 style={{ background: `rgb(${style.glow})` }} />

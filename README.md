@@ -12,7 +12,7 @@ dark purple design.
 
 | | |
 |---|---|
-| Site | https://eneba-1day.vercel.app |
+| Site | https://keymarket-gg.vercel.app |
 | API | https://eneba-api-bspr.onrender.com/api/health |
 
 ## Running locally
