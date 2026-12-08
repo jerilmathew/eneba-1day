@@ -154,7 +154,7 @@ return function (App $app): void {
         }
 
         $stmt = Db::get()->prepare(
-            'SELECT p.slug, p.title, p.platform, best.price_cents '
+            'SELECT p.slug, p.title, p.platform, p.cover_url, best.price_cents '
             . PRODUCTS_FROM
             . ' WHERE ' . SEARCH_MATCH
             . ' ORDER BY ' . PRODUCT_SORTS['relevance']

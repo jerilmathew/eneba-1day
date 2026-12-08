@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ec8c0"/><stop offset="1" stop-color="#d6fff8"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#s)"/><circle cx="72.82615108415484" cy="80" r="30" fill="#fff3a1"/><polygon points="0,400 0,220.7 60,210.0 120,212.7 180,212.7 240,235.0 300,211.9 300,400" fill="#5fae7a"/><polygon points="0,400 0,280.8 60,292.7 120,296.3 180,275.7 240,291.2 300,297.0 300,400" fill="#2f7a55"/><rect x="210" y="250" width="10" height="40" fill="#6b4220"/><circle cx="215" cy="240" r="28" fill="#2f7a34"/>
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient></defs>
+  <rect y="264" width="300" height="136" fill="url(#fade)"/>
+  <text x="20" y="324" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">The Legend of</text><text x="20" y="352" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">Zelda: Tears of</text><text x="20" y="380" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">the Kingdom</text>
+  <!-- the platform is shown as a chip by the site's product card, not drawn here -->
+  
+</svg>

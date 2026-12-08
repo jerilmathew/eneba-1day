@@ -12,7 +12,7 @@ type Props = { slug: string; title: string; coverUrl: string | null; className?:
 
 export default function Cover({ slug, title, coverUrl, className = '' }: Props) {
   if (coverUrl) {
-    return <img src={coverUrl} alt={title} className={`object-cover ${className}`} />
+    return <img src={coverUrl} alt={title} loading="lazy" className={`bg-white/5 object-cover ${className}`} />
   }
   const hue = hueFor(slug)
   return (

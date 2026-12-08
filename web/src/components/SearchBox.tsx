@@ -68,7 +68,9 @@ export default function SearchBox({ initialText = '' }: { initialText?: string }
   const showList = open && text.trim() !== '' && suggestions.length > 0
 
   return (
-    <form onSubmit={submit} role="search" className="relative w-full max-w-md">
+    <form onSubmit={submit} role="search" className="group relative w-full max-w-md">
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-white/40 transition-colors group-focus-within:text-accent"
+        fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
       <input
         type="search"
         value={text}
@@ -82,11 +84,11 @@ export default function SearchBox({ initialText = '' }: { initialText?: string }
         aria-controls="search-suggestions"
         role="combobox"
         autoComplete="off"
-        className="w-full rounded-full border border-white/15 bg-[#2a1f4d] px-4 py-2 text-sm text-white placeholder:text-white/40 focus:border-[#FFC700] focus:outline-none"
+        className="w-full rounded-full border border-white/10 bg-white/5 py-2 pr-4 pl-10 text-sm text-white transition placeholder:text-white/40 focus:border-accent/60 focus:bg-white/10 focus:shadow-[0_0_0_4px_rgb(255_199_0_/_0.12)] focus:outline-none"
       />
       {showList && (
         <ul id="search-suggestions" role="listbox"
-          className="absolute top-full right-0 left-0 z-20 mt-1 overflow-hidden rounded-lg border border-white/10 bg-[#2a1f4d] shadow-xl">
+          className="absolute top-full right-0 left-0 z-20 mt-2 origin-top animate-scale-in overflow-hidden rounded-xl border border-white/10 bg-panel shadow-2xl shadow-black/60">
           {suggestions.map((s, i) => (
             <li key={s.slug} role="option" aria-selected={i === active}>
               {/* onMouseDown + preventDefault: pick it before the input's blur closes the list */}
@@ -94,10 +96,11 @@ export default function SearchBox({ initialText = '' }: { initialText?: string }
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => goTo(`/product/${s.slug}`)}
                 onMouseEnter={() => setActive(i)}
-                className={`flex w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm ${i === active ? 'bg-white/10' : ''}`}>
-                <span>
-                  <span className="font-semibold">{s.title}</span>
-                  <span className="ml-2 text-xs text-white/50">{s.platform}</span>
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm transition-colors ${i === active ? 'bg-white/10' : ''}`}>
+                {s.cover_url && <img src={s.cover_url} alt="" className="h-10 w-7.5 shrink-0 rounded object-cover" />}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold">{s.title}</span>
+                  <span className="text-xs text-white/50">{s.platform}</span>
                 </span>
                 <span className="whitespace-nowrap font-bold">{s.price_cents === null ? '—' : formatPrice(s.price_cents)}</span>
               </button>
@@ -106,7 +109,7 @@ export default function SearchBox({ initialText = '' }: { initialText?: string }
           <li>
             <button type="button" onMouseDown={(e) => e.preventDefault()}
               onClick={() => goTo(`/search?q=${encodeURIComponent(text.trim())}`)}
-              className="w-full border-t border-white/10 px-4 py-2 text-left text-sm text-[#FFC700] hover:bg-white/10">
+              className="w-full border-t border-white/10 px-4 py-2 text-left text-sm text-accent hover:bg-white/10">
               See all results for “{text.trim()}”
             </button>
           </li>

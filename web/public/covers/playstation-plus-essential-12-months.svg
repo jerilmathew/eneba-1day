@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140b2e"/><stop offset="1" stop-color="#0050d8"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#s)"/><circle cx="150" cy="170" r="85" fill="none" stroke="#fff" stroke-width="14" opacity="0.9"/>
+      <circle cx="150" cy="170" r="60" fill="#fff" opacity="0.12"/>
+      <text x="150" y="190" text-anchor="middle" font-size="56" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">12</text>
+      <text x="150" y="215" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" opacity="0.8" font-family="Arial, Helvetica, sans-serif" letter-spacing="3">MONTHS</text>
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient></defs>
+  <rect y="264" width="300" height="136" fill="url(#fade)"/>
+  <text x="20" y="324" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">PlayStation Plus</text><text x="20" y="352" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">Essential 12</text><text x="20" y="380" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">Months</text>
+  <!-- the platform is shown as a chip by the site's product card, not drawn here -->
+  
+</svg>

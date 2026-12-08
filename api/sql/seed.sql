@@ -3,10 +3,10 @@
 -- Run after schema.sql (which empties every table).
 
 INSERT INTO sellers (name, rating) VALUES
-    ('KeyVault',   4.9),
-    ('PixelTrade', 4.7),
-    ('GameNest',   4.5),
-    ('LootLane',   4.2);
+    ('KeyVault',   4.3),
+    ('PixelTrade', 4.6),
+    ('GameNest',   4.9),
+    ('LootLane',   4.7);
 
 INSERT INTO products (slug, title, description, platform, region, type, release_date) VALUES
     ('elden-ring', 'Elden Ring', 'A vast open-world action RPG of hard-won victories, hidden dungeons and towering bosses.', 'Steam', 'Global', 'game', '2022-02-25'),
@@ -87,3 +87,24 @@ SELECT o.id,
 FROM offers o
 CROSS JOIN generate_series(1, 5) AS n
 CROSS JOIN LATERAL (SELECT md5(o.id || ':' || n || ':' || random()) AS h) AS hash;
+
+-- Covers, served by the frontend from web/public/covers/ (so the path is
+-- relative to the site, not the API). Most are painted covers (.jpg, see
+-- docs/COVER_CREDITS.md); the rest use the SVG art from scripts/covers.mjs.
+-- No publisher's official artwork is used.
+UPDATE products SET cover_url = '/covers/' || slug || '.svg';
+UPDATE products SET cover_url = '/covers/' || slug || '.jpg'
+WHERE slug NOT IN ('starfield', 'spider-man-2', 'black-myth-wukong', 'xbox-game-pass-ultimate-3-months');
+
+-- Homepage. The page renders these blocks in position order; reordering the
+-- homepage means changing position here, not changing frontend code.
+INSERT INTO banners (title, subtitle, image_url, link, position) VALUES
+    ('Up to -28% on big releases', 'Elden Ring, Cyberpunk 2077 and more, from trusted sellers.', '/banners/neon-city.webp', '/store?sort=price_asc', 1),
+    ('Gift cards for every platform', 'Steam and Nintendo eShop credit, delivered as a code.', '/banners/2.svg', '/store?type=gift_card', 2),
+    ('Subscriptions', 'Game Pass and PlayStation Plus for less.', '/banners/subscriptions.webp', '/store?type=subscription', 3);
+
+INSERT INTO homepage_blocks (type, title, position) VALUES
+    ('banner', 'Featured', 1),
+    ('deals', 'Top deals', 2),
+    ('platforms', 'Shop by platform', 3),
+    ('bestsellers', 'Best sellers', 4);

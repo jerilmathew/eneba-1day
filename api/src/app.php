@@ -58,5 +58,8 @@ $app->get('/api/health', function (Request $request, Response $response) {
 
 // Feature routes, one file per area.
 (require __DIR__ . '/routes/products.php')($app);
+(require __DIR__ . '/routes/home.php')($app);
+(require __DIR__ . '/routes/auth.php')($app);
+(require __DIR__ . '/routes/orders.php')($app);
 
 return $app;

@@ -22,6 +22,8 @@ services:
     environment:
       DATABASE_URL: postgresql://eneba:eneba@db:5432/eneba?sslmode=disable
       ALLOWED_ORIGIN: http://localhost:5173
+      # Signs login tokens. Read from .env (not committed); see .env.example.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (see .env.example)}
     ports:
       - "127.0.0.1:8080:8080"
     volumes:

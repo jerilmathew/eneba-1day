@@ -1,32 +1,47 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
-import { api } from '../lib/api'
+import type { ComponentType } from 'react'
+import { useApi } from '../lib/useApi'
+import type { HomeBlock } from '../lib/types'
+import BannerBlock from '../components/home/BannerBlock'
+import FeatureStrip from '../components/home/FeatureStrip'
+import PlatformBlock from '../components/home/PlatformBlock'
+import ProductRowBlock from '../components/home/ProductRowBlock'
+import RecentRow from '../components/home/RecentRow'
 
-type Health = { status: string; database: string }
+// Which component draws each block type from /api/home.
+const BLOCK_COMPONENTS: Record<string, ComponentType<{ title: string; source: string }>> = {
+  banner: BannerBlock,
+  deals: ProductRowBlock,
+  bestsellers: ProductRowBlock,
+  platforms: PlatformBlock,
+}
 
-// Temporary homepage: the health check from hour 1 and a link to the store.
-// Replaced by backend-defined blocks in hour 5.
+// The homepage knows nothing about its content: it asks /api/home for the
+// list of blocks (in order) and renders each one, and each block loads its
+// own data from its `source`. Reordering the page is a database change.
 export default function HomePage() {
-  const [health, setHealth] = useState<Health | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const { data: blocks, error } = useApi<HomeBlock[]>('/api/home')
 
-  useEffect(() => {
-    api<Health>('/api/health').then(setHealth).catch((e: Error) => setError(e.message))
-  }, [])
+  if (error) {
+    return <p className="mx-auto max-w-6xl px-4 py-10 text-red-200">Couldn't load the homepage: {error}</p>
+  }
+  if (!blocks) {
+    return (
+      <div className="mx-auto max-w-6xl space-y-4 px-4 py-6">
+        <div className="skeleton h-72 rounded-3xl" />
+        <p className="text-sm text-white/50">Waking up the API… the first request can take about 30 seconds.</p>
+      </div>
+    )
+  }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-bold">Game keys, cheaper.</h1>
-      <p className="mt-3 text-white/70">
-        {error
-          ? `API error: ${error}`
-          : health
-            ? `API: ${health.status} · database: ${health.database}`
-            : 'Waking up the API… the first request can take about 30 seconds.'}
-      </p>
-      <Link to="/store" className="mt-6 inline-block rounded bg-[#FFC700] px-5 py-2.5 font-bold text-black hover:brightness-110">
-        Browse the store
-      </Link>
+    <div className="mx-auto max-w-6xl space-y-12 px-4 py-6">
+      {blocks.map((block, i) => {
+        const Block = BLOCK_COMPONENTS[block.type]
+        // An unknown type (e.g. added in the database before the frontend) is skipped.
+        return Block ? <Block key={`${block.type}-${i}`} title={block.title} source={block.source} /> : null
+      })}
+      <RecentRow />
+      <FeatureStrip />
     </div>
   )
 }

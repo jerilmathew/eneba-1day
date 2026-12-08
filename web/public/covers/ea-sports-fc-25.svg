@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c2e"/><stop offset="1" stop-color="#16803f"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#s)"/><rect y="0" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="50" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="100" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="150" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="200" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="250" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="300" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect y="350" width="300" height="25" fill="#ffffff" opacity="0.05"/><rect x="30" y="40" width="240" height="320" fill="none" stroke="#fff" stroke-width="3" opacity="0.7"/>
+      <line x1="30" y1="200" x2="270" y2="200" stroke="#fff" stroke-width="3" opacity="0.7"/>
+      <circle cx="150" cy="200" r="45" fill="none" stroke="#fff" stroke-width="3" opacity="0.7"/>
+      <circle cx="150" cy="200" r="18" fill="#fff"/><path d="M150 186 l8 6 -3 9 h-10 l-3 -9 z" fill="#222"/>
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient></defs>
+  <rect y="320" width="300" height="80" fill="url(#fade)"/>
+  <text x="20" y="380" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">EA Sports FC 25</text>
+  <!-- the platform is shown as a chip by the site's product card, not drawn here -->
+  
+</svg>

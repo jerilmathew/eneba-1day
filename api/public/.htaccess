@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# Apache hides the Authorization header from PHP by default; pass it on so
+# the API can read the Bearer token.
+CGIPassAuth On
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.php [QSA,L]

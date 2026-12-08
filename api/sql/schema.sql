@@ -80,7 +80,7 @@ CREATE TABLE banners (
 
 CREATE TABLE homepage_blocks (
     id       SERIAL PRIMARY KEY,
-    type     TEXT NOT NULL CHECK (type IN ('banner', 'bestsellers', 'deals')),
+    type     TEXT NOT NULL CHECK (type IN ('banner', 'bestsellers', 'deals', 'platforms')),
     title    TEXT NOT NULL,
     position INT NOT NULL
 );

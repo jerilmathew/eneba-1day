@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+  <defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd1ff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient></defs>
+  <rect width="300" height="400" fill="url(#s)"/><circle cx="210.67105801776052" cy="80" r="30" fill="#fff3a1"/><polygon points="0,400 0,242.0 60,224.1 120,238.2 180,242.8 240,213.2 300,212.2 300,400" fill="#7cc26a"/><polygon points="0,400 0,276.4 60,299.7 120,285.4 180,280.5 240,271.9 300,292.1 300,400" fill="#4f9a45"/><rect x="210" y="250" width="10" height="40" fill="#6b4220"/><circle cx="215" cy="240" r="28" fill="#2f7a34"/>
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient></defs>
+  <rect y="320" width="300" height="80" fill="url(#fade)"/>
+  <text x="20" y="380" font-size="24" font-weight="800" fill="#fff" font-family="Arial, Helvetica, sans-serif">Stardew Valley</text>
+  <!-- the platform is shown as a chip by the site's product card, not drawn here -->
+  
+</svg>

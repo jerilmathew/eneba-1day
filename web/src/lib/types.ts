@@ -47,5 +47,57 @@ export type Suggestion = {
   slug: string
   title: string
   platform: string
+  cover_url: string | null
   price_cents: number | null
+}
+
+export type HomeBlock = {
+  type: string // banner, bestsellers or deals
+  title: string
+  source: string // API path the block loads its content from
+}
+
+export type Banner = {
+  id: number
+  title: string
+  subtitle: string | null
+  image_url: string | null
+  link: string
+}
+
+export type OrderStatus = 'pending' | 'paid' | 'failed'
+
+export type OrderItem = {
+  id: number
+  offer_id: number
+  quantity: number
+  unit_price_cents: number
+  slug: string
+  title: string
+  platform: string
+  region: string
+  cover_url: string | null
+  seller: string
+  keys: string[] // filled once the order is paid
+}
+
+export type Order = {
+  id: number
+  status: OrderStatus
+  total_cents: number
+  created_at: string
+  items: OrderItem[]
+}
+
+export type OrderSummary = {
+  id: number
+  status: OrderStatus
+  total_cents: number
+  created_at: string
+  key_count: number
+  line_count: number
+  first_title: string
+  first_slug: string
+  first_cover_url: string | null
+  covers: (string | null)[] // up to three item covers
 }
