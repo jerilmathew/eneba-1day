@@ -41,7 +41,15 @@ final class Db
                 [
                     PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false,
+                    // Emulated prepares: PDO escapes the bound values itself
+                    // (with libpq) and sends plain SQL, so the code still uses
+                    // prepare() + parameters and stays injection-safe.
+                    // Why not server-side prepares: Neon's connection pooler
+                    // (PgBouncer) breaks PDO's DEALLOCATE inside a transaction,
+                    // which silently aborts it, and COMMIT then rolls back.
+                    // That lost every payment on the live site (reproduced
+                    // against Neon; fine locally, where there is no pooler).
+                    PDO::ATTR_EMULATE_PREPARES => true,
                 ],
             );
         }
