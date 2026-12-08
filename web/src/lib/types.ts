@@ -28,3 +28,24 @@ export type ProductFilters = {
   min_price_cents: number | null
   max_price_cents: number | null
 }
+
+export type Offer = {
+  id: number
+  seller: string
+  seller_rating: number
+  price_cents: number
+  old_price_cents: number | null
+  stock: number // unsold keys
+}
+
+export type ProductDetail = ProductSummary & {
+  description: string
+  offers: Offer[]
+}
+
+export type Suggestion = {
+  slug: string
+  title: string
+  platform: string
+  price_cents: number | null
+}

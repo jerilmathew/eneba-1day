@@ -15,6 +15,7 @@ const SORTS = [
 // The store: product grid, filter sidebar, sort and pagination.
 // All filters live in the URL (?platform=Steam&sort=price_asc&page=2), so a
 // filtered view can be bookmarked or shared, and Back works as expected.
+// /search?q=... is this same page with the search text set.
 export default function StorePage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const [filters, setFilters] = useState<ProductFilters | null>(null)
@@ -66,6 +67,7 @@ export default function StorePage() {
   }
 
   const page = result?.page ?? 1
+  const q = searchParams.get('q') ?? ''
   const hasFilters = ['platform', 'region', 'type', 'min_price', 'max_price'].some((k) => searchParams.get(k))
 
   return (
@@ -93,7 +95,7 @@ export default function StorePage() {
           <button className="w-full rounded bg-white/10 py-1.5 text-sm font-semibold hover:bg-white/20">Apply</button>
         </form>
         {hasFilters && (
-          <button onClick={() => setSearchParams({})} className="text-sm text-[#FFC700] hover:underline">
+          <button onClick={() => setSearchParams(q ? { q } : {})} className="text-sm text-[#FFC700] hover:underline">
             Clear all filters
           </button>
         )}
@@ -102,12 +104,14 @@ export default function StorePage() {
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">
-            Store {result && <span className="text-base font-normal text-white/60">· {result.total} products</span>}
+            {q ? `Results for “${q}”` : 'Store'}{' '}
+            {result && <span className="text-base font-normal text-white/60">· {result.total} products</span>}
           </h1>
           <label className="flex items-center gap-2 text-sm">
             <span className="whitespace-nowrap text-white/70">Sort by</span>
-            <select value={searchParams.get('sort') ?? 'name'} onChange={(e) => update({ sort: e.target.value })}
+            <select value={searchParams.get('sort') ?? (q ? 'relevance' : 'name')} onChange={(e) => update({ sort: e.target.value })}
               className={`${inputClass} w-auto`}>
+              {q && <option value="relevance">Best match</option>}
               {SORTS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
@@ -118,7 +122,7 @@ export default function StorePage() {
         ) : !result ? (
           <p className="text-white/60">Loading products… the first request can take about 30 seconds while the API wakes up.</p>
         ) : result.items.length === 0 ? (
-          <p className="text-white/60">No products match these filters.</p>
+          <p className="text-white/60">{q ? `Nothing found for “${q}”. Check the spelling or try fewer words.` : 'No products match these filters.'}</p>
         ) : (
           <div className={`grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 ${loading ? 'opacity-60' : ''}`}>
             {result.items.map((p) => <ProductCard key={p.id} product={p} />)}
